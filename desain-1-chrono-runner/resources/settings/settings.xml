@@ -1,0 +1,26 @@
+<settings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <setting propertyKey="@Properties.Slot1" title="@Strings.Slot1Title" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.MetricOff</listEntry>
+            <listEntry value="1">@Strings.MetricHR</listEntry>
+            <listEntry value="2">@Strings.MetricStress</listEntry>
+            <listEntry value="3">@Strings.MetricRecovery</listEntry>
+            <listEntry value="4">@Strings.MetricSteps</listEntry>
+            <listEntry value="5">@Strings.MetricDistance</listEntry>
+            <listEntry value="6">@Strings.MetricCalories</listEntry>
+            <listEntry value="7">@Strings.MetricBattery</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Slot2" title="@Strings.Slot2Title" prompt="@Strings.SlotPrompt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.MetricOff</listEntry>
+            <listEntry value="1">@Strings.MetricHR</listEntry>
+            <listEntry value="2">@Strings.MetricStress</listEntry>
+            <listEntry value="3">@Strings.MetricRecovery</listEntry>
+            <listEntry value="4">@Strings.MetricSteps</listEntry>
+            <listEntry value="5">@Strings.MetricDistance</listEntry>
+            <listEntry value="6">@Strings.MetricCalories</listEntry>
+            <listEntry value="7">@Strings.MetricBattery</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<strings>
+    <string id="AppName">Trail Compass Live v2</string>
+    <string id="Day0">MINGGU</string>
+    <string id="Day1">SEN</string>
+    <string id="Day2">SEL</string>
+    <string id="Day3">RAB</string>
+    <string id="Day4">KAM</string>
+    <string id="Day5">JUM</string>
+    <string id="Day6">SAB</string>
+    <string id="Mon1">JAN</string>
+    <string id="Mon2">FEB</string>
+    <string id="Mon3">MAR</string>
+    <string id="Mon4">APR</string>
+    <string id="Mon5">MEI</string>
+    <string id="Mon6">JUN</string>
+    <string id="Mon7">JUL</string>
+    <string id="Mon8">AGS</string>
+    <string id="Mon9">SEP</string>
+    <string id="Mon10">OKT</string>
+    <string id="Mon11">NOV</string>
+    <string id="Mon12">DES</string>
+</strings>
+

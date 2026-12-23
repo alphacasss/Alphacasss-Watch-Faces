@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strings>
+    <string id="AppName">Runner Pulse</string>
+    <string id="Day0">MINGGU</string><string id="Day1">SENIN</string>
+    <string id="Day2">SELASA</string><string id="Day3">RABU</string>
+    <string id="Day4">KAMIS</string><string id="Day5">JUMAT</string>
+    <string id="Day6">SABTU</string>
+    <string id="Mon1">JAN</string><string id="Mon2">FEB</string>
+    <string id="Mon3">MAR</string><string id="Mon4">APR</string>
+    <string id="Mon5">MEI</string><string id="Mon6">JUN</string>
+    <string id="Mon7">JUL</string><string id="Mon8">AGS</string>
+    <string id="Mon9">SEP</string><string id="Mon10">OKT</string>
+    <string id="Mon11">NOV</string><string id="Mon12">DES</string>
+</strings>

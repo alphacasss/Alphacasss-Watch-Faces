@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview UI — Watch Face Garmin Forerunner 165</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #1b2230 0%, #0d1118 60%, #080a0f 100%);
+    color: #e6eaf0;
+    min-height: 100vh;
+    padding: 16px 12px 24px;
+  }
+  header { text-align: center; margin-bottom: 14px; }
+  header h1 { font-size: 20px; font-weight: 700; letter-spacing: .3px; }
+  header h1 span { color: #ff6b00; }
+  header p { color: #8b97a8; font-size: 12px; margin-top: 4px; }
+
+  .controls {
+    display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .controls button {
+    background: #1b2431; color: #b9c4d4; border: 1px solid #2c3a4d;
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; font-size: 13px;
+    transition: .2s;
+  }
+  .controls button:hover { border-color: #ff6b00; color: #fff; }
+  .controls button.active { background: #ff6b00; border-color: #ff6b00; color: #111; font-weight: 600; }
+
+  .gallery {
+    display: flex; gap: 10px; justify-content: center; align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .card {
+    background: rgba(255,255,255,.03);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 18px;
+    padding: 14px 8px 12px;
+    width: 244px; flex: 0 0 244px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    transition: .25s;
+  }
+  .card:hover { border-color: rgba(255,107,0,.45); transform: translateY(-3px); }
+  .card.hide { display: none; }
+
+  /* Bingkai jam Forerunner 165 */
+  .watch-shell {
+    position: relative; width: 216px; height: 216px; margin: 0 auto 12px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #2b3038, #15181d 55%, #0b0d10);
+    padding: 8px;
+    box-shadow: 0 14px 30px rgba(0,0,0,.65), inset 0 2px 3px rgba(255,255,255,.12);
+  }
+  .watch-shell::before {
+    content: ''; position: absolute; inset: 4px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.07); pointer-events: none;
+  }
+  .watch-face {
+    width: 200px; height: 200px; border-radius: 50%; overflow: hidden;
+    position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.5);
+  }
+  .watch-face svg { display: block; width: 200px; height: 200px; }
+
+  /* 5 tombol samping khas Forerunner */
+  .btn { position: absolute; right: -6px; width: 7px; border-radius: 0 4px 4px 0;
+         background: linear-gradient(90deg, #434a55, #1b1e24); box-shadow: 1px 1px 3px #000; }
+  .btn.up    { top: 46px;  height: 20px; }
+  .btn.mid   { top: 82px;  height: 18px; }
+  .btn.down  { top: 112px; height: 20px; }
+  .btn.start { top: 146px; height: 22px; }
+  .btn.back  { top: 16px;  height: 16px; }
+
+  .card h2 { font-size: 14px; margin-bottom: 3px; }
+  .card .tag {
+    display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 12px;
+    background: #222d3c; color: #9fb0c5; margin-bottom: 7px;
+  }
+  .card .desc { font-size: 11px; color: #8b97a8; line-height: 1.4; }
+  .palette { display: flex; justify-content: center; gap: 5px; margin-top: 8px; }
+  .palette i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); }
+
+  footer { text-align: center; margin-top: 14px; color: #5e6a7b; font-size: 11px; }
+  .live-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:#39ff14;
+              margin-right:6px; box-shadow:0 0 8px #39ff14; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⌚ Preview UI — <span>Watch Face Garmin Forerunner 165</span></h1>
+  <p>Forerunner 165 · 390 × 390 AMOLED · skala 1.625× sesuai PRG terkompilasi · 6 desain</p>
+</header>
+
+<div class="controls">
+  <button class="active" data-show="all">Semua (6)</button>
+  <button data-show="1">1 · Chrono Runner</button>
+  <button data-show="2">2 · Minimal Light</button>
+  <button data-show="3">3 · Triathlon HUD</button>
+  <button data-show="4">4 · Sunset Glow</button>
+  <button data-show="5">5 · Trail Compass</button>
+  <button data-show="6">6 · Neon Pulse</button>
+  <button id="freeze">⏸ Bekukan Jam</button>
+</div>
+
+<div class="gallery">
+
+  <!-- DESAIN 1 -->
+  <div class="card" data-card="1">
+    <div class="watch-shell">
+      <div class="btn back"></div><div class="btn up"></div><div class="btn mid"></div>
+      <div class="btn down"></div><div class="btn start"></div>
+      <div class="watch-face"><svg id="wf1" viewBox="0 0 240 240"></svg></div>
+    </div>
+    <h2>1 · Chrono Runner</h2>
+    <div class="tag">Analog + Digital Hybrid</div>
+    <p class="desc">12 penanda jam, jarum jam &amp; menit, jendela digital di posisi 6 jam, HR atas &amp; langkah bawah. 2 slot data bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
+    <div class="palette"><i style="background:#0A0A0A"></i><i style="background:#FF6B00"></i><i style="background:#FFFFFF"></i><i style="background:#00BFFF"></i></div>
+  </div>
+
+  <!-- DESAIN 2 -->
+  <div class="card" data-card="2">
+    <div class="watch-shell">
+      <div class="btn back"></div><div class="btn up"></div><div class="btn mid"></div>
+      <div class="btn down"></div><div class="btn start"></div>
+      <div class="watch-face"><svg id="wf2" viewBox="0 0 240 240"></svg></div>
+    </div>
+    <h2>2 · Minimal Light</h2>
+    <div class="tag">MIP-Friendly · Hemat Baterai</div>
+    <p class="desc">Latar terang bersih, tipografi besar, hairline ring dengan titik detik berjalan. Paling tajam tanpa backlight. 2 slot data (kiri/kanan) bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
+    <div class="palette"><i style="background:#F4F4F0"></i><i style="background:#1B263B"></i><i style="background:#E85D04"></i><i style="background:#C8C8C2"></i></div>
+  </div>
+
+  <!-- DESAIN 3 -->
+  <div class="card" data-card="3">
+    <div class="watch-shell">
+      <div class="btn back"></div><div class="btn up"></div><div class="btn mid"></div>
+      <div class="btn down"></div><div class="btn start"></div>
+      <div class="watch-face"><svg id="wf3" viewBox="0 0 240 240"></svg></div>
+    </div>
+    <h2>3 · Triathlon HUD</h2>
+    <div class="tag">Dashboard Data-Rich</div>
+    <p class="desc">Bracket sudut HUD, jam besar, strip EKG real-time dari HR, bar baterai. Palet Frost yang bersih. 3 slot data bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
+    <div class="palette"><i style="background:#0B1220"></i><i style="background:#7DD3FC"></i><i style="background:#5EEAD4"></i><i style="background:#FDBA74"></i></div>
+  </div>
+
+  <!-- DESAIN 4 -->
+  <div class="card" data-card="4">
+    <div class="watch-shell">
+      <div class="btn back"></div><div class="btn up"></div><div class="btn mid"></div>
+      <div class="btn down"></div><div class="btn start"></div>
+      <div class="watch-face"><svg id="wf4" viewBox="0 0 240 240"></svg></div>
+    </div>
+    <h2>4 · Sunset Glow</h2>
+    <div class="tag">Dua Baris Besar · Hangat</div>
+    <p class="desc">Jam &amp; menit bertumpuk besar, progress bar detik di tengah, dua pill data di bawah. Palet coral &amp; amber. 2 pill data bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
+    <div class="palette"><i style="background:#1B1035"></i><i style="background:#FF6B4A"></i><i style="background:#FFC857"></i><i style="background:#FFF3E0"></i></div>
+  </div>
+
+  <!-- DESAIN 5 -->
+  <div class="card" data-card="5">
+    <div class="watch-shell">
+      <div class="btn back"></div><div class="btn up"></div><div class="btn mid"></div>
+      <div class="btn down"></div><div class="btn start"></div>
+      <div class="watch-face"><svg id="wf5" viewBox="0 0 240 240"></svg></div>
+    </div>
+    <h2>5 · Trail Compass</h2>
+    <div class="tag">Outdoor · Trail Running</div>
+    <p class="desc">Ring kompas N/E/S/W dengan titik detik berputar, kartu waktu di tengah, palet Night Forest. 2 slot data bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
+    <div class="palette"><i style="background:#0F1A14"></i><i style="background:#9DFF7A"></i><i style="background:#D9F2C4"></i><i style="background:#3C6B47"></i></div>
+  </div>
+
+  <!-- DESAIN 6 -->
+  <div class="card" data-card="6">
+    <div class="watch-shell">
+      <div class="btn back"></div><div class="btn up"></div><div class="btn mid"></div>
+      <div class="btn down"></div><div class="btn start"></div>
+      <div class="watch-face"><svg id="wf6" viewBox="0 0 240 240"></svg></div>
+    </div>
+    <h2>6 · Neon Pulse</h2>
+    <div class="tag">Retro Neon · Energik</div>
+    <p class="desc">Ring neon dengan arc detik coral, jam neon, strip EKG dari HR. Palet Ember yang hangat. 3 slot data bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
+    <div class="palette"><i style="background:#120A16"></i><i style="background:#FF7A59"></i><i style="background:#FFC857"></i><i style="background:#C084FC"></i></div>
+  </div>
+
+</div>
+
+<footer><span class="live-dot"></span>Jam berjalan real-time · Data contoh: HR 72 bpm · Langkah 8.432 · Baterai 88%</footer>
+
+<script>
+const DAYS = ['','SENIN','SELASA','RABU','KAMIS','JUMAT','SABTU','MINGGU'];
+const DAYS3 = ['','SEN','SEL','RAB','KAM','JUM','SAB','MIN'];
+const MONTHS = ['','JAN','FEB','MAR','APR','MEI','JUN','JUL','AGS','SEP','OKT','NOV','DES'];
+
+const HR = 72, STEPS = 8432, BAT = 88, STRESS = 62, RECOVERY = 18;
+let frozen = false, fixedDate = null;
+
+function polar(cx, cy, r, deg) {
+  const a = (deg - 90) * Math.PI / 180;
+  return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+}
+function arc(cx, cy, r, start, sweep) {
+  const [x1,y1] = polar(cx,cy,r,start);
+  const [x2,y2] = polar(cx,cy,r,start+sweep);
+  if (sweep <= 0.01) return '';
+  return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${sweep>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+}
+function pad(n){ return (n<10?'0':'')+n; }
+function txt(x,y,s,size,color,weight='400',anchor='middle') {
+  return `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" font-weight="${weight}" text-anchor="${anchor}" font-family="Segoe UI, Arial, sans-serif">${s}</text>`;
+}
+
+function ecgAmp(p) {
+  if (p < 0.08) return 0;
+  if (p < 0.13) return 0.10 * (p - 0.08) / 0.05;
+  if (p < 0.18) return 0.10;
+  if (p < 0.22) return 0.10 * (0.22 - p) / 0.04;
+  if (p < 0.25) return 0;
+  if (p < 0.265) return -0.12 * (p - 0.25) / 0.015;
+  if (p < 0.28) return -0.12 + 1.12 * (p - 0.265) / 0.015;
+  if (p < 0.295) return 1.0 - (p - 0.28) / 0.015;
+  if (p < 0.315) return -0.28 * (p - 0.295) / 0.02;
+  if (p < 0.34) return -0.28 * (0.34 - p) / 0.025;
+  if (p < 0.42) return 0;
+  if (p < 0.48) return 0.26 * (p - 0.42) / 0.06;
+  if (p < 0.54) return 0.26;
+  if (p < 0.60) return 0.26 * (0.60 - p) / 0.06;
+  return 0;
+}
+function ecgPath(x0, x1, by, amp, hr, sec, beats = 2.5, n = 125) {
+  const base = ((Math.floor(sec) * hr) % 60) / 60;
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const x = x0 + (x1 - x0) * i / n;
+    const t = base + beats * i / n;
+    const ph = t - Math.floor(t);
+    const y = by - ecgAmp(ph) * amp;
+    pts.push((i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2));
+  }
+  return pts.join(' ');
+}
+
+/* ================= DESAIN 1: CHRONO RUNNER ================= */
+/* Dial dipusatkan di (120,110) agar jendela digital & langkah tidak bertabrakan */
+function draw1(d) {
+  const h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  const cx=120, cy=110;
+  let o='';
+  o+=`<circle cx="120" cy="120" r="120" fill="#0A0A0A"/>`;
+  // 12 penanda jam (penanda jam 6 dilewatkan untuk area langkah)
+  for(let i=0;i<12;i++){
+    if(i===6) continue;
+    const [x1,y1]=polar(cx,cy,i%3===0?94:98,i*30);
+    const [x2,y2]=polar(cx,cy,104,i*30);
+    o+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i%3===0?'#FF6B00':'#555555'}" stroke-width="${i%3===0?3.5:2}" stroke-linecap="round"/>`;
+  }
+  // Jarum (dipendekkan agar tidak menyentuh HR & jendela digital)
+  const ha=(h%12+m/60)*30, ma=(m+s/60)*6, sa=s*6;
+  const [hx,hy]=polar(cx,cy,38,ha), [mx,my]=polar(cx,cy,56,ma), [sx,sy]=polar(cx,cy,52,sa);
+  o+=`<line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#FF6B00" stroke-width="6" stroke-linecap="round"/>`;
+  o+=`<line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>`;
+  o+=`<line x1="${cx}" y1="${cy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="#00BFFF" stroke-width="1.6" stroke-linecap="round"/>`;
+  o+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="#FF6B00"/><circle cx="${cx}" cy="${cy}" r="1.8" fill="#0A0A0A"/>`;
+  // HR (turun sedikit memberi ruang untuk baterai tengah atas)
+  o+=txt(120,48,`♥ HR ${HR}`,13,'#FF6B00','600');
+  // Jendela digital (opaque, menutupi jarum yang lewat di belakangnya)
+  o+=`<rect x="64" y="154" width="112" height="34" rx="8" fill="#1C1C1C" stroke="#FF6B00" stroke-width="1.8"/>`;
+  o+=txt(120,178,`${pad(h)}:${pad(m)}`,22,'#FFFFFF','700');
+  // Langkah bawah (di bawah jendela, bebas dari penanda 6 jam)
+  o+=txt(120,208,`Langkah ${STEPS.toLocaleString('id-ID')}`,12,'#00BFFF','600');
+  // Baterai kanan atas dalam dial (lebih pas untuk analog)
+  o+=`<rect x="156" y="26" width="20" height="10" rx="1.5" fill="none" stroke="#9A9A9A" stroke-width="1.5"/>`;
+  o+=`<rect x="158" y="28" width="${(16*BAT/100).toFixed(1)}" height="6" fill="#FF6B00"/>`;
+  o+=`<rect x="176" y="29" width="3" height="4" fill="#9A9A9A"/>`;
+  return o;
+}
+
+/* ================= DESAIN 2: MINIMAL LIGHT ================= */
+function draw2(d) {
+  const h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  const day=DAYS[d.getDay()]||'SENIN', month=MONTHS[d.getMonth()+1]||'DES';
+  let o='';
+  o+=`<circle cx="120" cy="120" r="120" fill="#F4F4F0"/>`;
+  o+=`<circle cx="120" cy="120" r="110" fill="none" stroke="#C8C8C2" stroke-width="1"/>`;
+  const [dx,dy]=polar(120,120,110,s*6);
+  o+=`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.2" fill="#E85D04"/>`;
+  o+=txt(120,52,`${day}, ${d.getDate()} ${month}`,11.5,'#8A8A8A','500');
+  o+=`<rect x="110" y="18" width="20" height="10" rx="1" fill="none" stroke="#8A8A8A" stroke-width="1.2"/>`;
+  o+=`<rect x="112" y="20" width="${(16*BAT/100).toFixed(1)}" height="6" fill="${BAT>30?'#1B263B':'#E85D04'}"/>`;
+  o+=`<rect x="130" y="21" width="3" height="4" fill="#8A8A8A"/>`;
+  o+=txt(120,134,`${pad(h)}:${pad(m)}`,58,'#1B263B','700');
+  o+=`<line x1="50" y1="166" x2="190" y2="166" stroke="#D4D4CE" stroke-width="1.2"/>`;
+  // Dua kolom terpisah dengan pemisah vertikal — tidak ada overlap
+  o+=`<line x1="120" y1="178" x2="120" y2="210" stroke="#D4D4CE" stroke-width="1"/>`;
+  o+=txt(80,199,`♥ ${HR}`,21,'#1B263B','700');
+  o+=txt(158,185,'STEPS',8.5,'#8A8A8A','600');
+  o+=txt(158,204,`${STEPS.toLocaleString('id-ID')}`,18,'#1B263B','700');
+  return o;
+}
+
+/* ================= DESAIN 3: TRIATHLON HUD ================= */
+function draw3(d) {
+  const h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  const day=DAYS3[d.getDay()]||'SEN', month=MONTHS[d.getMonth()+1]||'DES';
+  const zone = HR<120?1:HR<145?2:HR<165?3:HR<185?4:5;
+  const zColor = zone<=1?'#7DD3FC':zone<=3?'#5EEAD4':'#FDBA74';
+  const stressCol = STRESS<=50?'#86EFAC':STRESS<=75?'#FDBA74':'#FB7185';
+  let o='';
+  o+=`<circle cx="120" cy="120" r="120" fill="#0B1220"/>`;
+  const k=40,l=18,c='#7DD3FC';
+  o+=`<path d="M${k} ${k+l} V${k} H${k+l} M${240-k-l} ${k} H${240-k} V${k+l} M${k} ${240-k-l} V${240-k} H${k+l} M${240-k-l} ${240-k} H${240-k} V${240-k-l}" fill="none" stroke="${c}" stroke-width="1.8"/>`;
+  o+=txt(108,84,`${pad(h)}:${pad(m)}`,40,'#E8EEF7','700');
+  o+=txt(166,84,`${pad(s)}`,13.5,'#7DD3FC','600','start');
+  o+=txt(120,103,`${day} ${d.getDate()} ${month}`,11,'#64748B','500');
+  o+=`<rect x="40" y="112" width="160" height="46" rx="7" fill="#101A2C" stroke="#1E2B40" stroke-width="0.9"/>`;
+  o+=`<line x1="47" y1="141" x2="193" y2="141" stroke="#16243A" stroke-width="0.6"/>`;
+  o+=txt(47.5,123,'EKG',7.5,'#7DD3FC','600','start');
+  o+=`<path d="${ecgPath(46,194,141,12,HR,s)}" fill="none" stroke="#0E3B38" stroke-width="3.7" stroke-linejoin="round"/>`;
+  o+=`<path d="${ecgPath(46,194,141,12,HR,s)}" fill="none" stroke="#5EEAD4" stroke-width="1.85" stroke-linejoin="round"/>`;
+  o+=txt(66,177,`${HR}`,15,zColor,'700');
+  o+=txt(120,177,`${STRESS}`,15,stressCol,'700');
+  o+=txt(174,177,`${RECOVERY}j`,15,'#A5B4FC','700');
+  o+=txt(66,194,'HR/BPM',6.5,'#64748B','600');
+  o+=txt(120,194,'STRESS',6.5,'#64748B','600');
+  o+=txt(174,194,'RECOVERY',6.5,'#64748B','600');
+  o+=`<rect x="86" y="207" width="68" height="4" fill="#1E2B40"/>`;
+  o+=`<rect x="86" y="207" width="${(68*BAT/100).toFixed(1)}" height="4" fill="${BAT>30?'#5EEAD4':'#FDBA74'}"/>`;
+  return o;
+}
+
+/* ================= DESAIN 4: SUNSET GLOW ================= */
+function draw4(d) {
+  const h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  const day=DAYS[d.getDay()]||'SENIN', month=MONTHS[d.getMonth()+1]||'DES';
+  let o='';
+  o+=`<circle cx="120" cy="120" r="120" fill="#1B1035"/>`;
+  o+=txt(120,50,`${day}, ${d.getDate()} ${month}`,11,'#FFC857','600');
+  o+=`<rect x="110" y="18" width="20" height="10" rx="1" fill="none" stroke="#9C86B8" stroke-width="1.2"/>`;
+  o+=`<rect x="112" y="20" width="${(16*BAT/100).toFixed(1)}" height="6" fill="${BAT>30?'#FF6B4A':'#9C86B8'}"/>`;
+  o+=`<rect x="130" y="21" width="3" height="4" fill="#9C86B8"/>`;
+  // Jam & menit dua baris besar
+  o+=txt(120,102,`${pad(h)}`,52,'#FFF3E0','700');
+  o+=txt(120,162,`${pad(m)}`,52,'#FFF3E0','700');
+  // Progress bar detik di antara keduanya
+  o+=`<rect x="64" y="118" width="112" height="3" rx="1.5" fill="#3A285E"/>`;
+  o+=`<rect x="64" y="118" width="${(112*s/60).toFixed(1)}" height="3" rx="1.5" fill="#FF6B4A"/>`;
+  // Dua pill data
+  o+=`<rect x="44" y="180" width="68" height="24" rx="12" fill="#2E1D52"/>`;
+  o+=txt(78,196,`HR ${HR}`,10.5,'#FF6B4A','700');
+  o+=`<rect x="128" y="180" width="68" height="24" rx="12" fill="#2E1D52"/>`;
+  o+=txt(162,196,`${(STEPS/1000).toFixed(1)}k`,11.5,'#FFC857','700');
+  return o;
+}
+
+/* ================= DESAIN 5: TRAIL COMPASS ================= */
+function draw5(d) {
+  const h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  const day=DAYS3[d.getDay()]||'SEN', month=MONTHS[d.getMonth()+1]||'DES';
+  let o='';
+  o+=`<circle cx="120" cy="120" r="120" fill="#0F1A14"/>`;
+  o+=`<circle cx="120" cy="120" r="104" fill="none" stroke="#3C6B47" stroke-width="2"/>`;
+  // Arah kompas
+  const marks=[['N',120,26],['E',214,124],['S',120,219],['W',26,124]];
+  marks.forEach(([t,x,y])=>{ o+=txt(x,y,t,11,'#9DFF7A','700'); });
+  const [dx,dy]=polar(120,120,104,s*6);
+  o+=`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3" fill="#9DFF7A"/>`;
+  o+=`<rect x="110" y="48" width="20" height="10" rx="1" fill="none" stroke="#6E9B74" stroke-width="1.2"/>`;
+  o+=`<rect x="112" y="50" width="${(16*BAT/100).toFixed(1)}" height="6" fill="${BAT>30?'#9DFF7A':'#6E9B74'}"/>`;
+  o+=`<rect x="130" y="51" width="3" height="4" fill="#6E9B74"/>`;
+  // Kartu waktu (native 390 -> basis 240, identik dengan PRG)
+  o+=`<rect x="46" y="79" width="148" height="89" rx="12" fill="#16241B" stroke="#3C6B47" stroke-width="2"/>`;
+  o+=txt(120,89,`${day} ${d.getDate()} ${month}`,11,'#9DFF7A','600');
+  o+=txt(120,132,`${pad(h)}:${pad(m)}`,40,'#D9F2C4','700');
+  // Metrik bawah
+  o+=txt(120,182,`HR ${HR} BPM`,11,'#9DFF7A','700');
+  o+=txt(120,199,`${STEPS.toLocaleString('id-ID')} STEPS`,11,'#D9F2C4','600');
+  return o;
+}
+
+/* ================= DESAIN 6: NEON PULSE ================= */
+function draw6(d) {
+  const h=d.getHours(), m=d.getMinutes(), s=d.getSeconds();
+  const day=DAYS[d.getDay()]||'SENIN', month=MONTHS[d.getMonth()+1]||'DES';
+  const stressCol = STRESS<=50?'#C084FC':STRESS<=75?'#FFC857':'#FF7A59';
+  let o='';
+  o+=`<circle cx="120" cy="120" r="120" fill="#120A16"/>`;
+  o+=`<circle cx="120" cy="120" r="110" fill="none" stroke="#3A2248" stroke-width="1.6"/>`;
+  o+=`<path d="${arc(120,120,110,0,s/60*360)}" fill="none" stroke="#FF7A59" stroke-width="2.4" stroke-linecap="round"/>`;
+  o+=`<rect x="110" y="18" width="20" height="10" rx="1" fill="none" stroke="#9A7B9E" stroke-width="1.2"/>`;
+  o+=`<rect x="112" y="20" width="${(16*BAT/100).toFixed(1)}" height="6" fill="${BAT>30?'#FFC857':'#FF7A59'}"/>`;
+  o+=`<rect x="130" y="21" width="3" height="4" fill="#9A7B9E"/>`;
+  o+=txt(120,48,`${day}, ${d.getDate()} ${month}`,10,'#9A7B9E','600');
+  o+=txt(120,104,`${pad(h)}:${pad(m)}`,42,'#FFF1E6','700');
+  o+=txt(120,126,`${pad(s)}`,12,'#FFC857','600');
+  o+=`<rect x="46" y="131" width="148" height="36" rx="7" fill="#1A1024" stroke="#3A2248" stroke-width="1.2"/>`;
+  o+=txt(52,140,'EKG',7.5,'#FF7A59','600','start');
+  o+=`<path d="${ecgPath(50,190,155,10,HR,s)}" fill="none" stroke="#3B2A10" stroke-width="3.7" stroke-linejoin="round"/>`;
+  o+=`<path d="${ecgPath(50,190,155,10,HR,s)}" fill="none" stroke="#FFC857" stroke-width="1.85" stroke-linejoin="round"/>`;
+  o+=txt(66,182,`${HR}`,13.5,'#FF7A59','700');
+  o+=txt(120,182,`${STRESS}`,13.5,stressCol,'700');
+  o+=txt(174,182,`${RECOVERY}j`,13.5,'#C084FC','700');
+  o+=txt(66,196,'HR',6.3,'#9A7B9E','600');
+  o+=txt(120,196,'STRESS',6.3,'#9A7B9E','600');
+  o+=txt(174,196,'RECOVERY',6.3,'#9A7B9E','600');
+  return o;
+}
+
+/* Skala 1.625 = 390/240, identik dengan X() pada PRG terkompilasi fr165 */
+function wrap(i, fn, d) {
+  const el = document.getElementById('wf' + i);
+  el.setAttribute('viewBox', '0 0 390 390');
+  el.innerHTML = '<g transform="scale(1.625)">' + fn(d) + '</g>';
+}
+function render() {
+  const d = frozen ? fixedDate : new Date();
+  wrap(1, draw1, d);
+  wrap(2, draw2, d);
+  wrap(3, draw3, d);
+  wrap(4, draw4, d);
+  wrap(5, draw5, d);
+  wrap(6, draw6, d);
+}
+render();
+setInterval(() => { if(!frozen) render(); }, 1000);
+
+// Kontrol filter
+document.querySelectorAll('.controls button[data-show]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.controls button[data-show]').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    const show=b.dataset.show;
+    document.querySelectorAll('.card').forEach(c=>{
+      c.classList.toggle('hide', show!=='all' && c.dataset.card!==show);
+    });
+  });
+});
+document.getElementById('freeze').addEventListener('click',function(){
+  frozen=!frozen;
+  if(frozen) fixedDate=new Date();
+  this.textContent = frozen ? '▶ Lanjutkan Jam' : '⏸ Bekukan Jam';
+  this.classList.toggle('active',frozen);
+  render();
+});
+</script>
+</body>
+</html>
