@@ -1,7 +1,7 @@
 # 🏃‍♂️ Watch Face Garmin Forerunner 165 — "Runner Pulse"
 
 Desain watch face khusus **Garmin Forerunner 165** untuk Connect IQ.
-Tampilan berfokus pada data penting pelari: waktu, detik, tanggal, detak jantung (HR), langkah, dan baterai.
+Tampilan berfokus pada data penting pelari: waktu, detik, tanggal, detak jantung (HR), dan logo baterai.
 
 ## 🖼️ Preview Hasil
 
@@ -26,8 +26,7 @@ Versi slot metrik alternatif ada di `preview-hasil/*-alt.png`.
 | Waktu | Digital besar di tengah (HH:MM) |
 | Detik | Ring + angka kecil |
 | Tanggal | Bagian atas |
-| HR & Langkah | Baris bawah |
-| Baterai | Kanan atas |
+| HR & Baterai | HR atas, logo baterai bawah (Chrono Runner) |
 | Tombol | Atas/Bawah untuk ganti layar data |
 
 ## 📁 Struktur Proyek
@@ -84,7 +83,7 @@ Semua 6 desain punya slot data yang bisa diganti sesuai kebutuhan:
 
 | Desain | Jumlah Slot | Default |
 |--------|-------------|---------|
-| 1 · Chrono Runner | 2 (atas, bawah) | HR, Steps |
+| 1 · Chrono Runner | 2 (atas, bawah) | HR, Battery |
 | 2 · Minimal Light | 2 (kiri, kanan) | HR, Steps |
 | 3 · Triathlon HUD | 3 | HR, Stress, Recovery |
 | 4 · Sunset Glow | 2 (pill kiri, kanan) | HR, Steps |

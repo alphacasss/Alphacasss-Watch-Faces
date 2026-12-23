@@ -117,7 +117,7 @@
     </div>
     <h2>1 · Chrono Runner</h2>
     <div class="tag">Analog + Digital Hybrid</div>
-    <p class="desc">12 penanda jam, jarum jam &amp; menit, jendela digital di posisi 6 jam, HR atas &amp; langkah bawah. 2 slot data bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
+    <p class="desc">12 penanda jam, jarum jam &amp; menit, jendela digital di posisi 6 jam, HR atas &amp; logo baterai bawah (tanpa tulisan). 2 slot data bisa dikustomisasi di jam (Settings) atau Garmin Connect: HR, Stress, Recovery, Steps, Distance, Calories, Battery, atau Off.</p>
     <div class="palette"><i style="background:#0A0A0A"></i><i style="background:#FF6B00"></i><i style="background:#FFFFFF"></i><i style="background:#00BFFF"></i></div>
   </div>
 
@@ -264,17 +264,15 @@ function draw1(d) {
   o+=`<line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>`;
   o+=`<line x1="${cx}" y1="${cy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="#00BFFF" stroke-width="1.6" stroke-linecap="round"/>`;
   o+=`<circle cx="${cx}" cy="${cy}" r="4.5" fill="#FF6B00"/><circle cx="${cx}" cy="${cy}" r="1.8" fill="#0A0A0A"/>`;
-  // HR (turun sedikit memberi ruang untuk baterai tengah atas)
+  // HR atas
   o+=txt(120,48,`♥ HR ${HR}`,13,'#FF6B00','600');
   // Jendela digital (opaque, menutupi jarum yang lewat di belakangnya)
   o+=`<rect x="64" y="154" width="112" height="34" rx="8" fill="#1C1C1C" stroke="#FF6B00" stroke-width="1.8"/>`;
   o+=txt(120,178,`${pad(h)}:${pad(m)}`,22,'#FFFFFF','700');
-  // Langkah bawah (di bawah jendela, bebas dari penanda 6 jam)
-  o+=txt(120,208,`Langkah ${STEPS.toLocaleString('id-ID')}`,12,'#00BFFF','600');
-  // Baterai kanan atas dalam dial (lebih pas untuk analog)
-  o+=`<rect x="156" y="26" width="20" height="10" rx="1.5" fill="none" stroke="#9A9A9A" stroke-width="1.5"/>`;
-  o+=`<rect x="158" y="28" width="${(16*BAT/100).toFixed(1)}" height="6" fill="#FF6B00"/>`;
-  o+=`<rect x="176" y="29" width="3" height="4" fill="#9A9A9A"/>`;
+  // Logo baterai bawah saja (menggantikan Langkah, tanpa tulisan)
+  o+=`<rect x="109" y="199" width="20" height="10" rx="1.5" fill="none" stroke="#9A9A9A" stroke-width="1.5"/>`;
+  o+=`<rect x="111" y="201" width="${(16*BAT/100).toFixed(1)}" height="6" fill="#FF6B00"/>`;
+  o+=`<rect x="129" y="202" width="3" height="4" fill="#9A9A9A"/>`;
   return o;
 }
 

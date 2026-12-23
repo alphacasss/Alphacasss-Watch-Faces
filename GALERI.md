@@ -29,14 +29,14 @@
       |   ┌────────────────┐     |
       |   │   12:34  Sen   │     |  ← Jendela digital 6 jam
       |   └────────────────┘     |
-      |       Langkah 8432       |
+      |        [####] baterai    |
        \_________________________/
 ```
 
 - 12 penanda jam di tepi lingkaran
 - Jarum jam & menit + jarum detik tipis jingga
 - Jendela digital kecil di bawah tengah
-- HR di atas, langkah di bawah
+- HR di atas, logo baterai di bawah (tanpa tulisan)
 
 Folder: `desain-1-chrono-runner/`
 

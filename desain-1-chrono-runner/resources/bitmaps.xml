@@ -130,16 +130,12 @@
     <bitmap id="HR_002E" filename="images/HR_002E.png" />
     <bitmap id="HR_0034" filename="images/HR_0034.png" />
     <bitmap id="HR_0033" filename="images/HR_0033.png" />
-    <bitmap id="HR_004A" filename="images/HR_004A.png" />
-    <bitmap id="HR_0035" filename="images/HR_0035.png" />
-    <bitmap id="HR_006D" filename="images/HR_006D.png" />
-    <bitmap id="HR_004B" filename="images/HR_004B.png" />
-    <bitmap id="HR_006C" filename="images/HR_006C.png" />
-    <bitmap id="HR_0069" filename="images/HR_0069.png" />
-    <bitmap id="HR_0030" filename="images/HR_0030.png" />
     <bitmap id="HR_0042" filename="images/HR_0042.png" />
+    <bitmap id="HR_0069" filename="images/HR_0069.png" />
     <bitmap id="HR_0025" filename="images/HR_0025.png" />
     <bitmap id="HR_002D" filename="images/HR_002D.png" />
+    <bitmap id="HR_0030" filename="images/HR_0030.png" />
+    <bitmap id="HR_0035" filename="images/HR_0035.png" />
     <bitmap id="HR_0039" filename="images/HR_0039.png" />
     <bitmap id="ST_0040" filename="images/ST_0040.png" />
     <bitmap id="ST_0048" filename="images/ST_0048.png" />
@@ -168,16 +164,12 @@
     <bitmap id="ST_002E" filename="images/ST_002E.png" />
     <bitmap id="ST_0034" filename="images/ST_0034.png" />
     <bitmap id="ST_0033" filename="images/ST_0033.png" />
-    <bitmap id="ST_004A" filename="images/ST_004A.png" />
-    <bitmap id="ST_0035" filename="images/ST_0035.png" />
-    <bitmap id="ST_006D" filename="images/ST_006D.png" />
-    <bitmap id="ST_004B" filename="images/ST_004B.png" />
-    <bitmap id="ST_006C" filename="images/ST_006C.png" />
-    <bitmap id="ST_0069" filename="images/ST_0069.png" />
-    <bitmap id="ST_0030" filename="images/ST_0030.png" />
     <bitmap id="ST_0042" filename="images/ST_0042.png" />
+    <bitmap id="ST_0069" filename="images/ST_0069.png" />
     <bitmap id="ST_0025" filename="images/ST_0025.png" />
     <bitmap id="ST_002D" filename="images/ST_002D.png" />
+    <bitmap id="ST_0030" filename="images/ST_0030.png" />
+    <bitmap id="ST_0035" filename="images/ST_0035.png" />
     <bitmap id="ST_0039" filename="images/ST_0039.png" />
     <bitmap id="TM_0030" filename="images/TM_0030.png" />
     <bitmap id="TM_0031" filename="images/TM_0031.png" />

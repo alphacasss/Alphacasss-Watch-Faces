@@ -24,7 +24,7 @@ module ChronoConfig {
 
     function defaultSlot(key as String) as Number {
         if (key.equals("Slot1")) { return 1; }
-        return 4;
+        return 7;
     }
 
     function getSlot(key as String) as Number {

@@ -11,7 +11,7 @@ import Toybox.Application.Properties;
 /* Chrono Runner - bitmap glyph/bg assets + native AA analog hands (FR165 390x390).
    2 data slots customizable (on-watch Settings menu + Garmin Connect settings):
    0 OFF, 1 HR, 2 STRESS, 3 RECOVERY, 4 STEPS, 5 DISTANCE, 6 CALORIES, 7 BATTERY.
-   Default Slot1 = HR (orange, atas), Slot2 = STEPS (biru, bawah). */
+   Default Slot1 = HR (orange, atas), Slot2 = BATTERY (biru, bawah). */
 class ChronoRunnerView extends WatchUi.WatchFace {
     private const BG = 0x0A0A0A;
 
@@ -23,7 +23,7 @@ class ChronoRunnerView extends WatchUi.WatchFace {
     private var _calories as Number = -1;
     private var _battery as Number = 100;
     private var _slot1 as Number = 1;
-    private var _slot2 as Number = 4;
+    private var _slot2 as Number = 7;
 
     function initialize() {
         WatchFace.initialize();
@@ -48,7 +48,20 @@ class ChronoRunnerView extends WatchUi.WatchFace {
 
     private function _readSlots() as Void {
         _slot1 = _readIntProperty("Slot1", 1);
-        _slot2 = _readIntProperty("Slot2", 4);
+        _slot2 = _readIntProperty("Slot2", 7);
+        /* Migrasi sekali: Slot2 lama (default Langkah=4) diganti logo baterai (7). */
+        var ver = 0;
+        try {
+            var pv = Properties.getValue("BatterySlotVer");
+            if (pv instanceof Number) { ver = pv as Number; }
+        } catch (e) { ver = 0; }
+        if (ver < 1) {
+            if (_slot2 == 4) {
+                _slot2 = 7;
+                try { Properties.setValue("Slot2", 7); } catch (e) {}
+            }
+            try { Properties.setValue("BatterySlotVer", 1); } catch (e) {}
+        }
     }
 
     private function _readIntProperty(key as String, fallback as Number) as Number {
@@ -165,10 +178,7 @@ class ChronoRunnerView extends WatchUi.WatchFace {
             return "Kalori " + (_calories >= 0 ? _calories.toString() : "--");
         }
         if (metric == 7) {
-            var b = _battery;
-            if (b < 0) { b = 0; }
-            if (b > 100) { b = 100; }
-            return "Baterai " + b.toString() + "%";
+            return "";
         }
         return "";
     }
@@ -195,19 +205,34 @@ class ChronoRunnerView extends WatchUi.WatchFace {
         var bmp = WatchUi.loadResource(Rez.Drawables.Window) as WatchUi.BitmapResource;
         if (bmp != null) { dc.drawBitmap(GenData.WINDOW_X, GenData.WINDOW_Y, bmp); }
 
-        var bat = _battery;
-        if (bat < 0) { bat = 0; }
-        if (bat > 100) { bat = 100; }
-        bmp = WatchUi.loadResource(GenData.BAT[bat]) as WatchUi.BitmapResource;
-        if (bmp != null) { dc.drawBitmap(GenData.BAT_000_X, GenData.BAT_000_Y, bmp); }
-
-        _drawSlot(dc, _slot1, GenData.HR_CHARS, GenData.HR_ADV, GenData.HR_X, GenData.HR_Y,
-                  GenData.HR_BMP, GenData.HR_SPACE, 120 * 1.625, 48 * 1.625);
+        if (_slot1 == 7) {
+            _drawBatteryIcon(dc, 195.0, 70.5);
+        } else {
+            _drawSlot(dc, _slot1, GenData.HR_CHARS, GenData.HR_ADV, GenData.HR_X, GenData.HR_Y,
+                      GenData.HR_BMP, GenData.HR_SPACE, 120 * 1.625, 48 * 1.625);
+        }
         _drawText(dc, _pad2(hh) + ":" + _pad2(mm),
                   GenData.TM_CHARS, GenData.TM_ADV, GenData.TM_X, GenData.TM_Y, GenData.TM_BMP, GenData.TM_SPACE,
                   120 * 1.625, 178 * 1.625, true);
-        _drawSlot(dc, _slot2, GenData.ST_CHARS, GenData.ST_ADV, GenData.ST_X, GenData.ST_Y,
-                  GenData.ST_BMP, GenData.ST_SPACE, 120 * 1.625, 208 * 1.625);
+        if (_slot2 == 7) {
+            _drawBatteryIcon(dc, 195.0, 331.5);
+        } else {
+            _drawSlot(dc, _slot2, GenData.ST_CHARS, GenData.ST_ADV, GenData.ST_X, GenData.ST_Y,
+                      GenData.ST_BMP, GenData.ST_SPACE, 120 * 1.625, 208 * 1.625);
+        }
+    }
+
+    /* Logo baterai saja (tanpa tulisan): 101 tile bitmap, digambar di posisi slot. */
+    private function _drawBatteryIcon(dc as Graphics.Dc, cx as Float, cy as Float) as Void {
+        var bat = _battery;
+        if (bat < 0) { bat = 0; }
+        if (bat > 100) { bat = 100; }
+        var bmp = WatchUi.loadResource(GenData.BAT[bat]) as WatchUi.BitmapResource;
+        if (bmp != null) {
+            var x = (cx - 22.0 + 0.5).toNumber();
+            var y = (cy - 10.5 + 0.5).toNumber();
+            dc.drawBitmap(x, y, bmp);
+        }
     }
 
     private function _pt(v as Numeric) as Number {
@@ -257,12 +282,40 @@ class ChronoRunnerView extends WatchUi.WatchFace {
         dc.setColor(0xFFFFFF, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, h / 2, Graphics.FONT_MEDIUM, _pad2(info.hour) + ":" + _pad2(info.min),
                     Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.setColor(0xFF6B00, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h / 2 - h / 5, Graphics.FONT_TINY, _metricText(_slot1),
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-        dc.setColor(0x00BFFF, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, h / 2 + h / 5, Graphics.FONT_TINY, _metricText(_slot2),
-                    Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        if (_slot1 == 7) {
+            _drawFallbackBattery(dc, w / 2, h / 2 - h / 5, w / 390.0);
+        } else {
+            dc.setColor(0xFF6B00, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h / 2 - h / 5, Graphics.FONT_TINY, _metricText(_slot1),
+                        Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+        if (_slot2 == 7) {
+            _drawFallbackBattery(dc, w / 2, h / 2 + h / 5, w / 390.0);
+        } else {
+            dc.setColor(0x00BFFF, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(w / 2, h / 2 + h / 5, Graphics.FONT_TINY, _metricText(_slot2),
+                        Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+    }
+
+    private function _drawFallbackBattery(dc as Graphics.Dc, cx as Number, cy as Number, s as Float) as Void {
+        var bw = (32.0 * s).toNumber();
+        var bh = (16.0 * s).toNumber();
+        if (bw < 8) { bw = 8; }
+        if (bh < 4) { bh = 4; }
+        var x = cx - bw / 2;
+        var y = cy - bh / 2;
+        dc.setColor(0x9A9A9A, Graphics.COLOR_TRANSPARENT);
+        dc.drawRectangle(x, y, bw, bh);
+        dc.fillRectangle(x + bw, y + bh / 4, (4.0 * s).toNumber() + 1, bh / 2);
+        var bat = _battery;
+        if (bat < 0) { bat = 0; }
+        if (bat > 100) { bat = 100; }
+        var fw = ((bw - 4) * bat) / 100;
+        if (fw > 0) {
+            dc.setColor(0xFF6B00, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(x + 2, y + 2, fw, bh - 4);
+        }
     }
 
     private function _px(v as Numeric) as Number {
