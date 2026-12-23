@@ -3,6 +3,20 @@
 Desain watch face khusus **Garmin Forerunner 165** untuk Connect IQ.
 Tampilan berfokus pada data penting pelari: waktu, detik, tanggal, detak jantung (HR), langkah, dan baterai.
 
+## 🖼️ Preview Hasil
+
+Tampilan asli watch face di FR165 (390 × 390, folder `preview-hasil/`):
+
+| 1 · Chrono Runner | 2 · Minimal Light | 3 · Triathlon HUD |
+|---|---|---|
+| ![Chrono Runner](preview-hasil/design-1-chrono-runner.png) | ![Minimal Light](preview-hasil/design-2-minimal-light.png) | ![Triathlon HUD](preview-hasil/design-3-triathlon-hud.png) |
+
+| 4 · Sunset Glow | 5 · Trail Compass | 6 · Neon Pulse |
+|---|---|---|
+| ![Sunset Glow](preview-hasil/design-4-sunset-glow.png) | ![Trail Compass](preview-hasil/design-5-trail-compass.png) | ![Neon Pulse](preview-hasil/design-6-neon-pulse.png) |
+
+Versi slot metrik alternatif ada di `preview-hasil/*-alt.png`.
+
 ## 🎨 Konsep Desain
 
 | Elemen | Detail |
