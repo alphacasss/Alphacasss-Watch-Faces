@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<resources>
+    <drawables>
+        <bitmap id="BgMain" filename="bg_tva.png"/>
+        <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+        <bitmap id="Clk0" filename="clk0.png"/>
+        <bitmap id="Clk1" filename="clk1.png"/>
+        <bitmap id="Clk2" filename="clk2.png"/>
+        <bitmap id="Clk3" filename="clk3.png"/>
+        <bitmap id="Clk4" filename="clk4.png"/>
+        <bitmap id="Clk5" filename="clk5.png"/>
+        <bitmap id="Clk6" filename="clk6.png"/>
+        <bitmap id="Clk7" filename="clk7.png"/>
+        <bitmap id="Clk8" filename="clk8.png"/>
+        <bitmap id="Clk9" filename="clk9.png"/>
+        <bitmap id="ClkColon" filename="clk_colon.png"/>
+        <bitmap id="Sec0" filename="sec0.png"/>
+        <bitmap id="Sec1" filename="sec1.png"/>
+        <bitmap id="Sec2" filename="sec2.png"/>
+        <bitmap id="Sec3" filename="sec3.png"/>
+        <bitmap id="Sec4" filename="sec4.png"/>
+        <bitmap id="Sec5" filename="sec5.png"/>
+        <bitmap id="Sec6" filename="sec6.png"/>
+        <bitmap id="Sec7" filename="sec7.png"/>
+        <bitmap id="Sec8" filename="sec8.png"/>
+        <bitmap id="Sec9" filename="sec9.png"/>
+        <bitmap id="Mm00" filename="mm_00.png"/>
+        <bitmap id="Mm01" filename="mm_01.png"/>
+        <bitmap id="Mm02" filename="mm_02.png"/>
+        <bitmap id="Mm03" filename="mm_03.png"/>
+        <bitmap id="Mm04" filename="mm_04.png"/>
+        <bitmap id="Mm05" filename="mm_05.png"/>
+        <bitmap id="Mm06" filename="mm_06.png"/>
+        <bitmap id="Mm07" filename="mm_07.png"/>
+        <bitmap id="Mm08" filename="mm_08.png"/>
+        <bitmap id="Mm09" filename="mm_09.png"/>
+        <bitmap id="Mm10" filename="mm_10.png"/>
+        <bitmap id="Mm11" filename="mm_11.png"/>
+    </drawables>
+</resources>

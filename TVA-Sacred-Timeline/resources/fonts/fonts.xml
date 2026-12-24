@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<resources>
+    <fonts>
+        <font id="TvaStat" filename="tva_stat.fnt" antialias="true"/>
+        <font id="TvaAod" filename="tva_aod.fnt" antialias="true"/>
+    </fonts>
+</resources>
